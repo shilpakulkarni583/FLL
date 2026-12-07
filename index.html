@@ -17,18 +17,32 @@
   .ctl[disabled] { opacity: .6; }
   .ctl[hidden] { display: none; }
   .bottombar { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; max-width:calc(100vw - 16px); }
-  #tipsModal { position:fixed; inset:0; z-index:20; background:rgba(0,0,0,.55); display:flex; align-items:center; justify-content:center; padding:16px; box-sizing:border-box; }
-  #tipsModal[hidden] { display:none; }
-  #tipsCard { background:#fff; color:#16302b; border-radius:14px; max-width:460px; width:100%; max-height:90vh; overflow:auto; padding:18px; box-sizing:border-box; box-shadow:0 4px 20px #0006; }
-  #tipsCard h2 { font-size:19px; margin:0 0 10px; }
-  #tipsCard img { display:block; width:100%; height:auto; border-radius:8px; margin-bottom:6px; }
-  #tipsCard .credit { font-size:12px; color:#4d6661; margin:0 0 12px; }
-  #tipsCard ul { margin:0 0 14px; padding-left:20px; } #tipsCard li { margin-bottom:6px; }
-  #tipsCard button { border:0; border-radius:20px; padding:10px 18px; background:#176b87; color:#fff; font:600 15px system-ui,sans-serif; cursor:pointer; }
+  #tipsModal, #helpModal, #contactModal, #advModal, #repModal { position:fixed; inset:0; z-index:20; background:rgba(0,0,0,.55); display:flex; align-items:center; justify-content:center; padding:16px; box-sizing:border-box; }
+  #tipsModal[hidden], #helpModal[hidden], #contactModal[hidden], #advModal[hidden], #repModal[hidden] { display:none; }
+  #tipsCard, #helpCard, #contactCard, #advCard, #repCard { background:#fff; color:#16302b; border-radius:14px; max-width:460px; width:100%; max-height:90vh; overflow:auto; padding:18px; box-sizing:border-box; box-shadow:0 4px 20px #0006; }
+  #tipsCard h2, #helpCard h2, #contactCard h2, #advCard h2, #repCard h2 { font-size:19px; margin:0 0 10px; }
+  #tipsCard img, #helpCard img, #contactCard img, #advCard img, #repCard img { display:block; width:100%; height:auto; border-radius:8px; margin-bottom:6px; }
+  #tipsCard .credit, #helpCard .credit, #contactCard .credit, #advCard .credit, #repCard .credit { font-size:12px; color:#4d6661; margin:0 0 12px; }
+  #tipsCard ul, #helpCard ul, #contactCard ul, #advCard ul, #repCard ul { margin:0 0 14px; padding-left:20px; } #tipsCard li, #helpCard li, #contactCard li, #advCard li, #repCard li { margin-bottom:6px; }
+  #tipsCard button, #helpCard button, #contactCard button, #advCard button, #repCard button { border:0; border-radius:20px; padding:10px 18px; background:#176b87; color:#fff; font:600 15px system-ui,sans-serif; cursor:pointer; }
   #searchPanel { position:absolute; z-index:5; top:70px; left:12px; width:min(340px,calc(100% - 24px)); box-sizing:border-box; background:white; padding:14px; border-radius:12px; box-shadow:0 2px 10px #0004; color:#16302b; }
   #searchPanel h2 {font-size:17px;margin:0} #panelHead {display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px} #searchPanel #searchClose {background:transparent;color:#16302b;font-size:22px;line-height:1;padding:2px 8px} #searchPanel #searchAgain {margin-top:8px;background:#edf5f4;color:#16302b} #searchAgain[hidden] {display:none} #searchPanel.compact form, #searchPanel.compact #waterResults {display:none} #searchPanel form {display:flex;gap:6px} #waterQuery {min-width:0;flex:1;padding:10px;border:1px solid #9caeaa;border-radius:6px;font:inherit} #searchPanel button {cursor:pointer;font:inherit;padding:9px;border:0;border-radius:6px;background:#176b87;color:white} #waterResults {max-height:32vh;overflow:auto;display:grid;gap:5px;margin-top:8px} #waterResults button {background:#edf5f4;color:#16302b;text-align:left} #searchStatus {font-size:13px;margin:8px 0 0} #selectedReport {display:block;margin-top:8px;color:#176b87;font-weight:600} #selectedReport[hidden] {display:none} #searchPanel[hidden] {display:none}
   #toast { position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%); background: #1b2b2a; color: #fff;
     padding: 10px 16px; border-radius: 8px; font-size: 14px; display: none; max-width: 90%; text-align: center; }
+  #contactCard h3, #advCard h3, #repCard h3 { font-size:15px; margin:14px 0 4px; } #contactCard p, #advCard p, #repCard p { margin:0 0 6px; } #contactCard a, #advCard a, #repCard a { color:#176b87; font-weight:600; }
+  #advCard a.linkbtn, #repCard a.linkbtn { display:block; padding:12px; border:1px solid #c9d8d5; border-radius:10px; margin:8px 0; text-decoration:none; color:#176b87; font-weight:600; }
+  #advCard .fine, #repCard .fine { font-size:13px; color:#4d6661; margin:10px 0 12px; }
+  .bottombar .ctl { margin:4px 6px; padding:10px 14px; font-size:14px; }
+  .bottombar .alert-btn { padding:12px 18px; font-size:15px; }
+  #repCard { max-width:680px; }
+  #repFrame { display:block; width:100%; height:55vh; min-height:280px; border:1px solid #c9d8d5; border-radius:10px; background:#eef4f3; }
+  #repCard .links { display:flex; flex-wrap:wrap; gap:6px 16px; margin:10px 0 12px; font-size:14px; }
+  #repCard .links a { color:#176b87; font-weight:600; }
+  .more-wrap { position:relative; }
+  .moremenu { position:absolute; bottom:100%; right:6px; margin-bottom:4px; z-index:5; min-width:160px; background:#fff; border-radius:12px; box-shadow:0 2px 12px rgba(0,0,0,.4); padding:4px; display:flex; flex-direction:column; }
+  .moremenu[hidden] { display:none; }
+  .moremenu .ctl { margin:2px; box-shadow:none; text-align:left; border-radius:8px; background:#fff; color:#16302b; }
+  .moremenu .ctl:hover { background:#edf5f4; }
 </style>
 </head>
 <body>
@@ -48,6 +62,64 @@
 <li>Take a photo from shore if it’s safe, then report the location with the button on this map.</li>
 </ul>
 <button id="tipsClose" type="button">Close</button>
+</div>
+</div>
+<div id="helpModal" hidden role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+<div id="helpCard">
+<h2 id="helpTitle">How to use Cyano Alert</h2>
+<ul>
+<li><b>Find a lake:</b> type a lake, pond or reservoir name in the search box, then pick a result. The map zooms in and a link appears to report a bloom at that spot.</li>
+<li><b>Send bloom alert:</b> tap it and allow location access. It opens the bloomWatch form at your location. You need to be in Connecticut.</li>
+<li><b>Open bloomWatch:</b> opens the EPA bloomWatch reporting form directly.</li>
+<li><b>Connecticut overview:</b> zooms the map back out to the whole state.</li>
+<li><b>More:</b> opens Safety tips, Advisories, Help and Contact.</li>
+<li><b>Safety tips:</b> what to do if you see a suspected bloom.</li>
+<li><b>Reported blooms:</b> shows blooms other people have reported in Connecticut. Not all reports are verified.</li>
+<li><b>Advisories:</b> links to current harmful algae notices and free alerts.</li>
+<li><b>About this map:</b> reports you send go to the EPA bloomWatch form. This map doesn’t confirm blooms or post advisories.</li>
+<li><b>Contact:</b> who to call or email to report a bloom or ask about health concerns.</li>
+<li><b>Emergencies:</b> this map isn’t an emergency service. If someone is seriously ill, call 911. For poison questions in the US, call Poison Control at 1-800-222-1222.</li>
+</ul>
+<button id="helpClose" type="button">Close</button>
+</div>
+</div>
+<div id="contactModal" hidden role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+<div id="contactCard">
+<h2 id="contactTitle">Contact</h2>
+<h3>To report a bloom</h3>
+<p>If you believe that you have observed an algae bloom, contact your <a href="https://portal.ct.gov/dph/about/ohla/find-your-lhd">Local Public Health Department</a> or email the CT Department of Energy and Environmental Protection at <a href="mailto:deep.algalblooms@ct.gov">deep.algalblooms@ct.gov</a>.</p>
+<h3>Health concerns</h3>
+<p>If you are concerned that you may have been exposed to cyanobacteria and are having symptoms, contact your doctor or the Connecticut Poison Control Center at <a href="tel:8002221222">800-222-1222</a>.</p>
+<p>If you are concerned that your pet may have drunk water with cyanobacteria and is having symptoms, contact your veterinarian.</p>
+<p>For other health-related questions, contact the Environmental Health Section’s Public Beach Program at the CT Department of Public Health (DPH) at <a href="tel:8609361125">(860) 936-1125</a>.</p>
+<h3>More information</h3>
+<p><a href="https://portal.ct.gov/dph/environmental-health/environmental-health-section/blue-green-algae-blooms">Blue-Green Algae Blooms (CT Department of Public Health)</a></p>
+<button id="contactClose" type="button" style="margin-top:8px">Close</button>
+</div>
+</div>
+<div id="advModal" hidden role="dialog" aria-modal="true" aria-labelledby="advTitle">
+<div id="advCard">
+<h2 id="advTitle">Current advisories</h2>
+<p>Cyano Alert shows where people report suspected blooms. It does not confirm a bloom or issue advisories. To check advisory notices or sign up for alerts, you can use:</p>
+<a class="linkbtn" href="https://newenglandwateralert.org/hab-advisories">Harmful algae advisories</a>
+<a class="linkbtn" href="https://newenglandwateralert.org/subscribe">Free email alerts</a>
+<a class="linkbtn" href="https://newenglandwateralert.org/map">Water alert map</a>
+<a class="linkbtn" href="https://newenglandwateralert.org/sources">Where the notices come from</a>
+<p class="fine">These links go to New England Water Alert, an independent service that is not a government agency. For official guidance, use the Contact button to reach the CT Department of Public Health or your local health department.</p>
+<button id="advClose" type="button">Close</button>
+</div>
+</div>
+<div id="repModal" hidden role="dialog" aria-modal="true" aria-labelledby="repTitle">
+<div id="repCard">
+<h2 id="repTitle">Reported blooms in Connecticut</h2>
+<p>This map from Connecticut DEEP shows blooms people have reported through EPA bloomWatch. <b>Not all reported blooms are verified.</b></p>
+<iframe id="repFrame" title="Connecticut bloomWatch map of reported blooms" loading="lazy"></iframe>
+<div class="links">
+<a href="https://ctdeepwatermonitoring.github.io/CTbloomWatch/">Open the full map</a>
+<a href="https://portal.ct.gov/DEEP/State-Parks/Recreation-Information/State-Swimming-Area-Water-Quality-Report">State Swimming Report</a>
+</div>
+<p class="fine" style="font-size:13px;color:#4d6661;margin:0 0 12px">If the map doesn’t appear here, use “Open the full map.” For town beach closures, contact your local health department (see Contact).</p>
+<button id="repClose" type="button">Close</button>
 </div>
 </div>
 <section id="searchPanel" hidden aria-label="Connecticut waterbody search">
@@ -231,6 +303,46 @@ function initMap() {
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !tipsModal.hidden) closeTips(); });
   document.getElementById("tipsImg").addEventListener("error", e => { e.target.hidden = true; document.getElementById("tipsCredit").hidden = true; });
 
+  const helpModal = document.getElementById("helpModal");
+  const helpBtn = document.createElement("button");
+  helpBtn.className = "ctl web-btn"; helpBtn.textContent = "Help";
+  const closeHelp = () => { helpModal.hidden = true; helpBtn.focus(); };
+  helpBtn.addEventListener("click", () => { helpModal.hidden = false; document.getElementById("helpClose").focus(); });
+  document.getElementById("helpClose").addEventListener("click", closeHelp);
+  helpModal.addEventListener("click", e => { if (e.target === helpModal) closeHelp(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !helpModal.hidden) closeHelp(); });
+
+  const contactModal = document.getElementById("contactModal");
+  const contactBtn = document.createElement("button");
+  contactBtn.className = "ctl web-btn"; contactBtn.textContent = "Contact";
+  const closeContact = () => { contactModal.hidden = true; contactBtn.focus(); };
+  contactBtn.addEventListener("click", () => { contactModal.hidden = false; document.getElementById("contactClose").focus(); });
+  document.getElementById("contactClose").addEventListener("click", closeContact);
+  contactModal.addEventListener("click", e => { if (e.target === contactModal) closeContact(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !contactModal.hidden) closeContact(); });
+
+  const advModal = document.getElementById("advModal");
+  const advBtn = document.createElement("button");
+  advBtn.className = "ctl web-btn"; advBtn.textContent = "Advisories";
+  const closeAdv = () => { advModal.hidden = true; advBtn.focus(); };
+  advBtn.addEventListener("click", () => { advModal.hidden = false; document.getElementById("advClose").focus(); });
+  document.getElementById("advClose").addEventListener("click", closeAdv);
+  advModal.addEventListener("click", e => { if (e.target === advModal) closeAdv(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !advModal.hidden) closeAdv(); });
+
+  const repModal = document.getElementById("repModal");
+  const repBtn = document.createElement("button");
+  repBtn.className = "ctl web-btn"; repBtn.textContent = "Reported blooms";
+  const closeRep = () => { repModal.hidden = true; repBtn.focus(); };
+  repBtn.addEventListener("click", () => {
+    const f = document.getElementById("repFrame");
+    if (!f.getAttribute("src")) f.src = "https://ctdeepwatermonitoring.github.io/CTbloomWatch/";
+    repModal.hidden = false; document.getElementById("repClose").focus();
+  });
+  document.getElementById("repClose").addEventListener("click", closeRep);
+  repModal.addEventListener("click", e => { if (e.target === repModal) closeRep(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !repModal.hidden) closeRep(); });
+
   const btn = document.createElement("button");
   btn.className = "ctl alert-btn"; btn.textContent = "Send bloom alert";
   btn.addEventListener("click", () => sendAlert(map, btn));
@@ -241,7 +353,20 @@ function initMap() {
 
   const bar = document.createElement("div");
   bar.className = "bottombar";
-  bar.append(web, btn, tipsBtn);
+  const moreWrap = document.createElement("div");
+  moreWrap.className = "more-wrap";
+  const moreBtn = document.createElement("button");
+  moreBtn.className = "ctl web-btn"; moreBtn.textContent = "More ▾"; moreBtn.setAttribute("aria-expanded", "false");
+  const menu = document.createElement("div");
+  menu.className = "moremenu"; menu.hidden = true;
+  menu.append(tipsBtn, advBtn, helpBtn, contactBtn);
+  const setMenu = open => { menu.hidden = !open; moreBtn.setAttribute("aria-expanded", String(open)); };
+  moreBtn.addEventListener("click", e => { e.stopPropagation(); setMenu(menu.hidden); });
+  menu.addEventListener("click", () => setMenu(false));
+  document.addEventListener("click", e => { if (!moreWrap.contains(e.target)) setMenu(false); });
+  map.addListener("click", () => setMenu(false));
+  moreWrap.append(moreBtn, menu);
+  bar.append(web, btn, repBtn, moreWrap);
   map.controls[google.maps.ControlPosition.BOTTOM_CENTER].push(bar);
 
   navigator.geolocation && navigator.geolocation.getCurrentPosition(p => {
